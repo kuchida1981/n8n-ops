@@ -9,6 +9,11 @@ updates:
     directory: "/n8n"
     schedule:
       interval: "weekly"
+    # n8n major upgrades can contain breaking changes; upgrade manually
+    # after reviewing the migration guide.
+    ignore:
+      - dependency-name: "n8nio/n8n"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "terraform"
     directory: "/terraform/main"
